@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hệ thống Quản lý Sân Pickleball - Đặt sân, quản lý dịch vụ, nhân viên và thống kê doanh thu">
+    <title>PickleHub - Hệ thống Quản lý Sân Pickleball</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ===== LOGIN PAGE ===== -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-left">
+                <div class="login-brand">
+                    <div class="brand-icon">🏓</div>
+                    <h1>PickleHub</h1>
+                    <p>Hệ thống Quản lý Sân Pickleball thông minh</p>
+                </div>
+                <div class="login-features">
+                    <div class="feature-item">
+                        <span class="material-icons-round">calendar_month</span>
+                        <span>Đặt sân trực tuyến 24/7</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="material-icons-round">payments</span>
+                        <span>Thanh toán nhanh chóng</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="material-icons-round">analytics</span>
+                        <span>Thống kê doanh thu chi tiết</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="material-icons-round">group</span>
+                        <span>Quản lý nhân sự hiệu quả</span>
+                    </div>
+                </div>
+            </div>
+            <div class="login-right">
+                <!-- Login Form -->
+                <div id="loginForm" class="auth-form active">
+                    <h2>Đăng nhập</h2>
+                    <p class="auth-subtitle">Chào mừng trở lại! Vui lòng đăng nhập để tiếp tục.</p>
+                    <div class="form-group">
+                        <label for="loginUsername">Tên đăng nhập / SĐT</label>
+                        <div class="input-wrapper">
+                            <span class="material-icons-round">person</span>
+                            <input type="text" id="loginUsername" placeholder="Nhập tên đăng nhập">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Mật khẩu</label>
+                        <div class="input-wrapper">
+                            <span class="material-icons-round">lock</span>
+                            <input type="password" id="loginPassword" placeholder="Nhập mật khẩu">
+                            <button class="toggle-password" onclick="togglePassword('loginPassword')">
+                                <span class="material-icons-round">visibility</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" checked> Ghi nhớ đăng nhập
+                        </label>
+                        <a href="#" onclick="showAuthForm('forgotForm')">Quên mật khẩu?</a>
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="handleLogin()">
+                        <span class="material-icons-round">login</span> Đăng nhập
+                    </button>
+                    <div class="auth-divider"><span>Tài khoản demo</span></div>
+                    <div class="demo-accounts">
+                        <button class="btn btn-outline btn-demo" onclick="demoLogin('admin')">
+                            <span class="material-icons-round">admin_panel_settings</span> Admin
+                        </button>
+                        <button class="btn btn-outline btn-demo" onclick="demoLogin('employee')">
+                            <span class="material-icons-round">badge</span> Nhân viên
+                        </button>
+                        <button class="btn btn-outline btn-demo" onclick="demoLogin('customer')">
+                            <span class="material-icons-round">person</span> Khách hàng
+                        </button>
+                    </div>
+                    <p class="auth-switch">Chưa có tài khoản? <a href="#" onclick="showAuthForm('registerForm')">Đăng ký ngay</a></p>
+                </div>
+
+                <!-- Register Form -->
+                <div id="registerForm" class="auth-form">
+                    <h2>Đăng ký tài khoản</h2>
+                    <p class="auth-subtitle">Tạo tài khoản mới để đặt sân Pickleball.</p>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Họ và tên</label>
+                            <div class="input-wrapper">
+                                <span class="material-icons-round">badge</span>
+                                <input type="text" id="regName" placeholder="Nguyễn Văn A">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Số điện thoại</label>
+                            <div class="input-wrapper">
+                                <span class="material-icons-round">phone</span>
+                                <input type="tel" id="regPhone" placeholder="0901234567">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <div class="input-wrapper">
+                            <span class="material-icons-round">email</span>
+                            <input type="email" id="regEmail" placeholder="email@example.com">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Tên đăng nhập</label>
+                        <div class="input-wrapper">
+                            <span class="material-icons-round">person</span>
+                            <input type="text" id="regUsername" placeholder="Chọn tên đăng nhập">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Mật khẩu</label>
+                        <div class="input-wrapper">
+                            <span class="material-icons-round">lock</span>
+                            <input type="password" id="regPassword" placeholder="Tối thiểu 6 ký tự">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="handleRegister()">
+                        <span class="material-icons-round">person_add</span> Đăng ký
+                    </button>
+                    <p class="auth-switch">Đã có tài khoản? <a href="#" onclick="showAuthForm('loginForm')">Đăng nhập</a></p>
+                </div>
+
+                <!-- Forgot Password Form -->
+                <div id="forgotForm" class="auth-form">
+                    <h2>Quên mật khẩu</h2>
+                    <p class="auth-subtitle">Nhập số điện thoại để nhận mã OTP xác thực.</p>
+                    <div class="form-group">
+                        <label>Số điện thoại</label>
+                        <div class="input-wrapper">
+                            <span class="material-icons-round">phone</span>
+                            <input type="tel" id="forgotPhone" placeholder="Nhập SĐT đã đăng ký">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="handleForgotPassword()">
+                        <span class="material-icons-round">send</span> Gửi mã OTP
+                    </button>
+                    <p class="auth-switch"><a href="#" onclick="showAuthForm('loginForm')">← Quay lại đăng nhập</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MAIN APP ===== -->
+    <div id="mainApp" class="page">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-icon-sm">🏓</div>
+                <span class="brand-name">PickleHub</span>
+                <button class="sidebar-toggle" onclick="toggleSidebar()">
+                    <span class="material-icons-round">menu</span>
+                </button>
+            </div>
+            <nav class="sidebar-nav" id="sidebarNav">
+                <!-- Navigation items injected by JS based on role -->
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info" id="userInfo">
+                    <div class="user-avatar" id="userAvatar">A</div>
+                    <div class="user-details">
+                        <span class="user-name" id="userName">Admin</span>
+                        <span class="user-role" id="userRole">Quản lý</span>
+                    </div>
+                </div>
+                <button class="btn-logout" onclick="handleLogout()">
+                    <span class="material-icons-round">logout</span>
+                    <span>Đăng xuất</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Top Bar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="mobile-menu-btn" onclick="toggleSidebar()">
+                        <span class="material-icons-round">menu</span>
+                    </button>
+                    <h2 id="pageTitle">Dashboard</h2>
+                </div>
+                <div class="topbar-right">
+                    <div class="search-box">
+                        <span class="material-icons-round">search</span>
+                        <input type="text" placeholder="Tìm kiếm..." id="globalSearch">
+                    </div>
+                    <button class="topbar-btn" id="notifBtn" onclick="toggleNotifications()">
+                        <span class="material-icons-round">notifications</span>
+                        <span class="badge" id="notifBadge">3</span>
+                    </button>
+                    <div class="notif-dropdown" id="notifDropdown">
+                        <div class="notif-header">
+                            <h3>Thông báo</h3>
+                            <button onclick="clearNotifications()">Đánh dấu đã đọc</button>
+                        </div>
+                        <div class="notif-list" id="notifList"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-area" id="contentArea">
+                <!-- Dashboard View -->
+                <div id="view-dashboard" class="view active">
+                    <!-- Injected by JS -->
+                </div>
+
+                <!-- Court Booking View -->
+                <div id="view-booking" class="view">
+                    <div class="view-header">
+                        <div>
+                            <h3>Đặt sân Pickleball</h3>
+                            <p>Chọn ngày, khung giờ và sân phù hợp</p>
+                        </div>
+                    </div>
+                    <div class="booking-container">
+                        <div class="booking-filters">
+                            <div class="filter-card">
+                                <h4><span class="material-icons-round">calendar_today</span> Chọn ngày</h4>
+                                <input type="date" id="bookingDate" class="form-control" onchange="updateCourtSchedule()">
+                            </div>
+                            <div class="filter-card">
+                                <h4><span class="material-icons-round">sports_tennis</span> Loại sân</h4>
+                                <select id="courtType" class="form-control" onchange="updateCourtSchedule()">
+                                    <option value="all">Tất cả</option>
+                                    <option value="indoor">Sân trong nhà</option>
+                                    <option value="outdoor">Sân ngoài trời</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="court-schedule" id="courtSchedule">
+                            <!-- Court schedule grid injected by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- My Bookings View -->
+                <div id="view-my-bookings" class="view">
+                    <div class="view-header">
+                        <div>
+                            <h3>Lịch đặt sân của tôi</h3>
+                            <p>Xem và quản lý các lịch đặt sân</p>
+                        </div>
+                    </div>
+                    <div class="bookings-list" id="myBookingsList">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Payment View -->
+                <div id="view-payment" class="view">
+                    <div class="view-header">
+                        <div>
+                            <h3>Thanh toán</h3>
+                            <p>Quản lý thanh toán và hóa đơn</p>
+                        </div>
+                    </div>
+                    <div class="payments-container" id="paymentsContainer">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Court Management View (Admin/Employee) -->
+                <div id="view-courts" class="view">
+                    <div class="view-header">
+                        <div>
+                            <h3>Quản lý sân</h3>
+                            <p>Thông tin và trạng thái các sân Pickleball</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="showAddCourtModal()">
+                            <span class="material-icons-round">add</span> Thêm sân
+                        </button>
+                    </div>
+                    <div class="courts-grid" id="courtsGrid">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Services View -->
+                <div id="view-services" class="view">
+                    <div class="view-header">
+                        <div>
+                            <h3>Dịch vụ bổ sung</h3>
+                            <p>Quản lý các dịch vụ và khuyến mãi</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="showAddServiceModal()" id="btnAddService">
+                            <span class="material-icons-round">add</span> Thêm dịch vụ
+                        </button>
+                    </div>
+                    <div class="services-grid" id="servicesGrid">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Employee Management View (Admin) -->
+                <div id="view-employees" class="view">
+                    <div class="view-header">
+                        <div>
+                            <h3>Quản lý nhân viên</h3>
+                            <p>Thêm, sửa, xóa và tìm kiếm nhân viên</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="showAddEmployeeModal()">
+                            <span class="material-icons-round">person_add</span> Thêm nhân viên
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <div class="table-toolbar">
+                            <div class="search-box">
+                                <span class="material-icons-round">search</span>
+                                <input type="text" id="employeeSearch" placeholder="Tìm kiếm nhân viên..." oninput="filterEmployees()">
+                            </div>
+                        </div>
+                        <table class="data-table" id="employeeTable">
+                            <thead>
+                                <tr>
+                                    <th>Mã NV</th>
+                                    <th>Họ tên</th>
+                                    <th>SĐT</th>
+                                    <th>Email</th>
+                                    <th>Chức vụ</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employeeTableBody">
+                                <!-- Injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Shift Management View -->
+                <div id="view-shifts" class="view">
+                    <div class="view-header">
+                        <div>
+                            <h3>Quản lý ca làm việc</h3>
+                            <p>Tạo, xem và cập nhật ca làm việc</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="showAddShiftModal()">
+                            <span class="material-icons-round">add</span> Tạo ca mới
+                        </button>
+                    </div>
+                    <div class="shift-container" id="shiftContainer">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Payroll View -->
+                <div id="view-payroll" class="view">
+                    <div class="view-header">
+                        <div>
+                            <h3>Tính lương nhân viên</h3>
+                            <p>Bảng lương và thống kê theo kỳ</p>
+                        </div>
+                    </div>
+                    <div class="payroll-container" id="payrollContainer">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Equipment View -->
+                <div id="view-equipment" class="view">
+                    <div class="view-header">
+                        <div>
+                            <h3>Quản lý dụng cụ</h3>
+                            <p>Theo dõi và quản lý kho dụng cụ</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="showAddEquipmentModal()">
+                            <span class="material-icons-round">add</span> Thêm dụng cụ
+                        </button>
+                    </div>
+                    <div class="equipment-grid" id="equipmentGrid">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Maintenance View -->
+                <div id="view-maintenance" class="view">
+                    <div class="view-header">
+                        <div>
+                            <h3>Bảo trì sân</h3>
+                            <p>Quản lý yêu cầu bảo trì và cập nhật trạng thái</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="showAddMaintenanceModal()">
+                            <span class="material-icons-round">build</span> Tạo yêu cầu
+                        </button>
+                    </div>
+                    <div class="maintenance-list" id="maintenanceList">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Statistics View -->
+                <div id="view-statistics" class="view">
+                    <div class="view-header">
+                        <div>
+                            <h3>Thống kê & Báo cáo</h3>
+                            <p>Doanh thu, lượt đặt sân và hiệu suất hoạt động</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="exportReport()">
+                            <span class="material-icons-round">download</span> Xuất báo cáo
+                        </button>
+                    </div>
+                    <div class="stats-container" id="statsContainer">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Profile View -->
+                <div id="view-profile" class="view">
+                    <div class="view-header">
+                        <div>
+                            <h3>Thông tin cá nhân</h3>
+                            <p>Xem và cập nhật thông tin tài khoản</p>
+                        </div>
+                    </div>
+                    <div class="profile-container" id="profileContainer">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ===== MODAL ===== -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+        <div class="modal" id="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="modalTitle">Modal</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
